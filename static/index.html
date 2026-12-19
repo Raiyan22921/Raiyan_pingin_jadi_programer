@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Risma Love Abas — Belajar Matematika</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    body {
+      font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-enter {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+
+    .op-group {
+      transition: transform 0.25s ease, filter 0.25s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .op-group:hover {
+      transform: scale(1.12);
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.35));
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: rgba(100, 116, 139, 0.65);
+    }
+
+    /* Gemini / ChatGPT style prose */
+    .ai-prose {
+      color: #1e293b;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .ai-prose p {
+      margin-bottom: 0.75rem;
+    }
+    .ai-prose p:last-child {
+      margin-bottom: 0;
+    }
+    .ai-prose ul, .ai-prose ol {
+      margin: 0.5rem 0 0.75rem 1.4rem;
+    }
+    .ai-prose ul {
+      list-style-type: disc;
+    }
+    .ai-prose ol {
+      list-style-type: decimal;
+    }
+    .ai-prose li {
+      margin-bottom: 0.3rem;
+    }
+    .ai-prose strong {
+      font-weight: 600;
+      color: #0a2458;
+    }
+    .ai-prose code {
+      background: #eef3fb;
+      color: #0a2458;
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.375rem;
+      font-size: 0.875em;
+    }
+    .ai-prose blockquote {
+      border-left: 3px solid #18b5f5;
+      padding-left: 0.85rem;
+      color: #475569;
+      margin: 0.6rem 0;
+    }
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.5rem 0;
+      margin: 0.5rem 0;
+    }
+  </style>
+</head>
+<body class="bg-[#f7f9fc] text-slate-800 h-screen flex overflow-hidden">
+
+  <!-- Halaman pembuka -->
+  <div id="intro-screen" tabindex="0" role="button" aria-label="Klik di mana saja untuk masuk"
+    class="fixed inset-0 z-50 bg-[#0a2458] flex flex-col items-center justify-center px-5 py-8 text-center cursor-pointer select-none transition-all duration-500 ease-out overflow-y-auto"
+    style="background-image: radial-gradient(at 15% 15%, rgba(24, 181, 245, 0.16) 0px, transparent 45%), radial-gradient(at 85% 85%, rgba(181, 23, 232, 0.16) 0px, transparent 45%);">
+
+    <div class="w-full max-w-2xl flex flex-col items-center my-auto">
+      <!-- Status Pill -->
+      <div id="intro-status" class="inline-flex items-center gap-2 text-xs font-medium text-blue-100/90 bg-white/10 border border-white/15 px-3.5 py-1.5 rounded-full mb-7 backdrop-blur-sm">
+        <span class="w-2 h-2 rounded-full bg-slate-300 animate-pulse"></span>
+        <span>Menyiapkan ruang belajar...</span>
+      </div>
+
+      <!-- Math Logo SVG -->
+      <svg viewBox="0 0 340 105" class="w-60 sm:w-72 h-auto mb-3 drop-shadow-xl" xmlns="http://www.w3.org/2000/svg" aria-label="Math Logo">
+        <!-- M: left & right stems + diagonals -->
+        <rect x="12" y="18" width="12" height="64" rx="2" fill="#ffffff" />
+        <rect x="72" y="18" width="12" height="64" rx="2" fill="#ffffff" />
+        <polygon points="22,18 35,18 46,31 38,39" fill="#ffffff" />
+        <polygon points="74,18 61,18 50,31 58,39" fill="#ffffff" />
+        <!-- M: cyan multiply (×) -->
+        <g class="op-group" transform="translate(48, 45) rotate(45)">
+          <rect x="-15" y="-4.5" width="30" height="9" rx="2" fill="#18b5f5" />
+          <rect x="-4.5" y="-15" width="9" height="30" rx="2" fill="#18b5f5" />
+        </g>
+
+        <!-- a: coral minus (−) top bar -->
+        <g class="op-group">
+          <rect x="108" y="32" width="36" height="10.5" rx="2" fill="#e84868" />
+        </g>
+        <!-- a: white body -->
+        <path d="M148 32 H158 V82 H146 V77 C140 81 132 83 122 83 C106 83 96 74 96 62 C96 50 106 44 123 44 H146 V32 Z M146 54 H124 C113 54 108 57 108 63 C108 69 114 73 124 73 C135 73 146 68 146 59 Z" fill="#ffffff" />
+
+        <!-- t: amber plus (+) -->
+        <g class="op-group">
+          <rect x="193" y="12" width="11.5" height="39" rx="2" fill="#f5b83d" />
+          <rect x="175" y="26" width="47" height="11.5" rx="2" fill="#f5b83d" />
+        </g>
+        <!-- t: white lower stem -->
+        <path d="M193 52 H204.5 V65 C204.5 70 207.5 72 214 72 H222 V82 H211 C198 82 193 76 193 65 Z" fill="#ffffff" />
+
+        <!-- h: white left stem & arch -->
+        <path d="M238 18 H250 V43 C256 36 265 32 276 32 C292 32 302 41 302 55 H290 C290 47 284 42 273 42 C260 42 250 49 250 60 V82 H238 Z" fill="#ffffff" />
+        <!-- h: purple divide (÷) -->
+        <g class="op-group">
+          <rect x="290" y="55" width="11.5" height="36" rx="2" fill="#b517e8" />
+          <circle cx="278" cy="73" r="5.5" fill="#b517e8" />
+          <circle cx="313.5" cy="73" r="5.5" fill="#b517e8" />
+        </g>
+      </svg>
+
+      <h1 class="text-lg sm:text-xl font-semibold text-white tracking-tight mb-1">
+        Risma Love Abas
+      </h1>
+      <p class="text-xs sm:text-sm text-blue-200/75 mb-7 max-w-md">
+        Pilih topik di bawah untuk mulai belajar, atau tekan tombol masuk.
+      </p>
+
+      <!-- Pilihan topik sederhana -->
+      <div class="flex flex-wrap justify-center gap-x-6 gap-y-3 w-full mb-7">
+        <button type="button" onclick="enterWithPrompt(event, 'Buatkan saya soal cerita barisan aritmetika')"
+          class="text-sm font-medium text-[#18b5f5] hover:text-white transition cursor-pointer">× Barisan Aritmetika</button>
+        <button type="button" onclick="enterWithPrompt(event, 'Buatkan saya soal cerita deret aritmetika')"
+          class="text-sm font-medium text-[#e84868] hover:text-white transition cursor-pointer">− Deret Aritmetika</button>
+        <button type="button" onclick="enterWithPrompt(event, 'Buatkan saya soal cerita barisan geometri')"
+          class="text-sm font-medium text-[#f5b83d] hover:text-white transition cursor-pointer">+ Barisan Geometri</button>
+        <button type="button" onclick="enterWithPrompt(event, 'Aku bingung bedanya barisan dan deret')"
+          class="text-sm font-medium text-[#d575f7] hover:text-white transition cursor-pointer">÷ Pahami Konsep Dasar</button>
+      </div>
+
+      <!-- Enter CTA -->
+      <div class="flex flex-col items-center gap-2.5">
+        <button type="button" onclick="enterWithPrompt(event, null)"
+          class="bg-white text-[#0a2458] hover:bg-blue-50 active:scale-95 font-semibold text-sm px-6 py-2.5 rounded-full shadow-lg shadow-black/20 transition cursor-pointer">
+          Masuk
+        </button>
+        <span class="text-[11px] text-white/45 animate-pulse">
+          atau pilih topik untuk mulai
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-[#0a2458]/40 z-20 hidden md:hidden backdrop-blur-xs" onclick="toggleSidebar()"></div>
+
+  <!-- Sidebar (Senada dengan warna Navy #0a2458) -->
+  <aside id="sidebar" class="fixed md:static inset-y-0 left-0 z-30 bg-[#0a2458] text-white flex flex-col justify-between transition-transform duration-200 -translate-x-full md:translate-x-0 shrink-0" style="width: 268px;">
+    <div class="p-3.5 space-y-4">
+      <!-- Brand -->
+      <div class="flex items-center justify-between px-2 pt-1">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-white/10 border border-white/15 text-white flex items-center justify-center text-lg font-serif font-semibold shadow-sm">
+            φ
+          </div>
+          <div>
+            <div class="text-sm font-bold text-white leading-none">Risma Love Abas</div>
+            <div class="text-[11px] text-blue-200/70 mt-0.5">Tutor Barisan &amp; Deret</div>
+          </div>
+        </div>
+        <button type="button" class="md:hidden text-blue-200 hover:text-white p-1" onclick="toggleSidebar()">✕</button>
+      </div>
+
+      <!-- New Chat Button -->
+      <button id="new-chat-btn" type="button"
+        class="w-full flex items-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/10 text-white font-medium text-sm px-3.5 py-2.5 rounded-full transition cursor-pointer">
+        <span class="text-base leading-none text-[#18b5f5]">+</span>
+        <span>Chat baru</span>
+      </button>
+
+      <!-- Topic Starters -->
+      <div class="pt-2">
+        <div class="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-blue-200/50">
+          Mulai Cepat
+        </div>
+        <div class="space-y-1">
+          <button type="button" onclick="sendQuick('Buatkan saya soal cerita barisan aritmetika')"
+            class="w-full text-left text-[13px] text-blue-100/90 hover:bg-white/10 hover:text-white px-3 py-2 rounded-xl transition flex items-center gap-2.5 cursor-pointer truncate">
+            <span class="text-[#18b5f5] font-bold">×</span>
+            <span class="truncate">Soal Barisan Aritmetika</span>
+          </button>
+          <button type="button" onclick="sendQuick('Buatkan saya soal cerita deret aritmetika')"
+            class="w-full text-left text-[13px] text-blue-100/90 hover:bg-white/10 hover:text-white px-3 py-2 rounded-xl transition flex items-center gap-2.5 cursor-pointer truncate">
+            <span class="text-[#e84868] font-bold">−</span>
+            <span class="truncate">Soal Deret Aritmetika</span>
+          </button>
+          <button type="button" onclick="sendQuick('Buatkan saya soal cerita barisan geometri')"
+            class="w-full text-left text-[13px] text-blue-100/90 hover:bg-white/10 hover:text-white px-3 py-2 rounded-xl transition flex items-center gap-2.5 cursor-pointer truncate">
+            <span class="text-[#f5b83d] font-bold">+</span>
+            <span class="truncate">Soal Barisan Geometri</span>
+          </button>
+          <button type="button" onclick="sendQuick('Aku bingung bedanya barisan dan deret')"
+            class="w-full text-left text-[13px] text-blue-100/90 hover:bg-white/10 hover:text-white px-3 py-2 rounded-xl transition flex items-center gap-2.5 cursor-pointer truncate">
+            <span class="text-[#d575f7] font-bold">÷</span>
+            <span class="truncate">Beda Barisan &amp; Deret</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Sidebar Info -->
+    <div class="p-3.5 border-t border-white/10 space-y-2">
+      <button type="button" onclick="showDashboard()"
+        class="w-full text-left text-xs text-blue-200/80 hover:text-white hover:bg-white/10 px-3 py-2 rounded-xl transition flex items-center gap-2 cursor-pointer">
+        <span>🏠</span>
+        <span>Kembali ke Dashboard</span>
+      </button>
+      <div id="env-badge" class="flex items-center gap-2 text-xs font-medium text-blue-100 bg-white/10 border border-white/10 px-3 py-2 rounded-xl">
+        <span>⏳</span>
+        <span class="truncate">Memeriksa .env...</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0 h-full bg-[#f7f9fc]">
+
+    <!-- Top Header -->
+    <header class="h-14 px-4 sm:px-6 flex items-center justify-between bg-white/80 backdrop-blur-md border-b border-slate-200/70 shrink-0">
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="toggleSidebar()"
+          class="md:hidden p-2 -ml-2 rounded-lg text-[#0a2458] hover:bg-slate-100 cursor-pointer" title="Menu">
+          ☰
+        </button>
+        <div class="flex items-center gap-2">
+          <span class="text-base font-semibold text-[#0a2458]">MathBot</span>
+          <span id="model-pill" class="text-[11px] font-medium bg-[#0a2458]/8 text-[#0a2458] px-2.5 py-0.5 rounded-full">
+            SMP • Barisan &amp; Deret
+          </span>
+        </div>
+      </div>
+
+      <button id="top-reset-btn" type="button" title="Chat baru"
+        class="text-xs font-medium text-[#0a2458] hover:bg-[#0a2458]/8 px-3 py-1.5 rounded-full transition cursor-pointer">
+        + Chat Baru
+      </button>
+    </header>
+
+    <!-- Chat Scroll Container -->
+    <main id="chat-scroll" class="flex-1 overflow-y-auto px-4 sm:px-6">
+      <div class="max-w-3xl mx-auto h-full flex flex-col">
+
+        <!-- Empty / Welcome Screen (Gemini & ChatGPT style, senada Navy) -->
+        <div id="welcome-screen" class="my-auto py-10 flex flex-col items-center text-center">
+          <div class="w-14 h-14 rounded-2xl bg-[#0a2458] text-white flex items-center justify-center text-3xl font-serif shadow-lg shadow-[#0a2458]/20 mb-5">
+            φ
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#0a2458] mb-2">
+            Halo! Siap belajar Barisan &amp; Deret?
+          </h2>
+          <p class="text-sm sm:text-base text-slate-500 max-w-lg mb-8">
+            Seperti Risma dan Abas yang saling melengkapi, setiap langkah kecil akan membawa kita lebih dekat pada jawaban.
+          </p>
+
+          <!-- Pilihan topik sederhana -->
+          <div class="flex flex-wrap justify-center gap-x-6 gap-y-3 w-full max-w-2xl">
+            <button type="button" onclick="sendQuick('Buatkan saya soal cerita barisan aritmetika')"
+              class="text-sm font-medium text-[#0a2458] hover:text-[#18b5f5] transition cursor-pointer">× Latihan Barisan Aritmetika</button>
+            <button type="button" onclick="sendQuick('Buatkan saya soal cerita deret aritmetika')"
+              class="text-sm font-medium text-[#0a2458] hover:text-[#e84868] transition cursor-pointer">− Latihan Deret Aritmetika</button>
+            <button type="button" onclick="sendQuick('Buatkan saya soal cerita barisan geometri')"
+              class="text-sm font-medium text-[#0a2458] hover:text-[#f5b83d] transition cursor-pointer">+ Latihan Barisan Geometri</button>
+            <button type="button" onclick="sendQuick('Aku bingung bedanya barisan dan deret')"
+              class="text-sm font-medium text-[#0a2458] hover:text-[#b517e8] transition cursor-pointer">÷ Pahami Konsep Dasar</button>
+          </div>
+        </div>
+
+        <!-- Messages Container -->
+        <div id="chat-box" class="py-6 space-y-6 hidden"></div>
+      </div>
+    </main>
+
+    <!-- Bottom Floating Input Area -->
+    <footer class="px-4 sm:px-6 pb-4 pt-2 bg-[#f7f9fc] shrink-0">
+      <div class="max-w-3xl mx-auto">
+        <form id="chat-form" class="relative flex items-end gap-2 bg-white border border-slate-200 focus-within:border-[#0a2458] focus-within:shadow-md rounded-3xl px-4 py-2.5 transition">
+          <textarea id="user-input" rows="1" placeholder="Tanya MathBot atau tulis jawabanmu di sini..."
+            class="flex-1 bg-transparent resize-none max-h-40 py-1.5 text-sm sm:text-[15px] text-slate-800 placeholder:text-slate-400 focus:outline-none leading-relaxed"></textarea>
+          <button id="send-btn" type="submit" disabled
+            class="w-9 h-9 rounded-full bg-[#0a2458] hover:bg-[#133475] disabled:bg-slate-300 text-white flex items-center justify-center shrink-0 transition cursor-pointer disabled:cursor-default mb-0.5"
+            title="Kirim pesan">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4">
+              <path d="M3.478 2.404a.75.75 0 0 0-.926.941l2.432 7.905H13.5a.75.75 0 0 1 0 1.5H4.984l-2.432 7.905a.75.75 0 0 0 .926.94 60.519 60.519 0 0 0 18.445-8.986.75.75 0 0 0 0-1.218A60.517 60.517 0 0 0 3.478 2.404Z" />
+            </svg>
+          </button>
+        </form>
+        <p class="text-[11px] text-center text-slate-400 mt-2">
+          MathBot membimbing langkah demi langkah • Tekan <strong>Enter</strong> untuk kirim, <strong>Shift + Enter</strong> untuk baris baru
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const introScreen = document.getElementById("intro-screen");
+    const introStatus = document.getElementById("intro-status");
+    const sidebar = document.getElementById("sidebar");
+    const sidebarBackdrop = document.getElementById("sidebar-backdrop");
+    const welcomeScreen = document.getElementById("welcome-screen");
+    const chatScroll = document.getElementById("chat-scroll");
+    const chatBox = document.getElementById("chat-box");
+    const chatForm = document.getElementById("chat-form");
+    const userInput = document.getElementById("user-input");
+    const sendBtn = document.getElementById("send-btn");
+    const newChatBtn = document.getElementById("new-chat-btn");
+    const topResetBtn = document.getElementById("top-reset-btn");
+    const envBadge = document.getElementById("env-badge");
+    const modelPill = document.getElementById("model-pill");
+    const history = [];
+
+    function toggleSidebar() {
+      sidebar.classList.toggle("-translate-x-full");
+      sidebarBackdrop.classList.toggle("hidden");
+    }
+
+    function autoResizeInput() {
+      userInput.style.height = "auto";
+      userInput.style.height = Math.min(userInput.scrollHeight, 160) + "px";
+      sendBtn.disabled = !userInput.value.trim();
+    }
+
+    userInput.addEventListener("input", autoResizeInput);
+
+    // Enter to send, Shift+Enter for newline
+    userInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        if (userInput.value.trim() && !sendBtn.disabled) {
+          chatForm.dispatchEvent(new Event("submit"));
+        }
+      }
+    });
+
+    async function checkStatus() {
+      try {
+        const res = await fetch("/api/status");
+        const data = await res.json();
+        if (data.api_key_configured && data.base_url) {
+          envBadge.innerHTML = `<span class="text-emerald-400">●</span> <span class="truncate">Siap • ${data.model}</span>`;
+          introStatus.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>Siap digunakan • ${data.model}</span>`;
+          modelPill.textContent = data.model;
+        } else {
+          envBadge.innerHTML = `<span class="text-amber-400">●</span> <span class="truncate">Isi .env dulu</span>`;
+          introStatus.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>Isi .env terlebih dahulu</span>`;
+        }
+      } catch {
+        envBadge.innerHTML = `<span class="text-rose-400">●</span> <span class="truncate">Offline</span>`;
+        introStatus.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-400"></span><span>Server Offline</span>`;
+      }
+    }
+
+    function showChatMode() {
+      welcomeScreen.classList.add("hidden");
+      chatBox.classList.remove("hidden");
+    }
+
+    function resetChat() {
+      history.length = 0;
+      chatBox.innerHTML = "";
+      chatBox.classList.add("hidden");
+      welcomeScreen.classList.remove("hidden");
+      userInput.value = "";
+      autoResizeInput();
+      userInput.focus();
+      if (!sidebar.classList.contains("-translate-x-full") && window.innerWidth < 768) {
+        toggleSidebar();
+      }
+    }
+
+    newChatBtn.addEventListener("click", resetChat);
+    topResetBtn.addEventListener("click", resetChat);
+
+    function addMessage(text, sender, isError = false) {
+      showChatMode();
+
+      const row = document.createElement("div");
+      row.className = "msg-enter";
+
+      if (sender === "user") {
+        row.className += " flex justify-end";
+        const bubble = document.createElement("div");
+        bubble.className = "max-w-[82%] sm:max-w-[70%] bg-[#0a2458] text-white rounded-3xl rounded-br-md px-4 py-3 text-[15px] leading-relaxed whitespace-pre-wrap shadow-sm";
+        bubble.textContent = text;
+        row.appendChild(bubble);
+      } else {
+        row.className += " flex items-start gap-3.5";
+
+        const avatar = document.createElement("div");
+        avatar.className = isError
+          ? "w-8 h-8 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-sm shrink-0 mt-0.5"
+          : "w-8 h-8 rounded-full bg-[#0a2458] text-white flex items-center justify-center text-base font-serif shrink-0 mt-0.5 shadow-sm";
+        avatar.textContent = isError ? "!" : "φ";
+
+        const bodyWrap = document.createElement("div");
+        bodyWrap.className = "flex-1 min-w-0 bg-white border border-slate-200/80 rounded-2xl rounded-tl-sm px-4 py-3.5 shadow-2xs";
+
+        const content = document.createElement("div");
+        content.className = isError
+          ? "ai-prose text-rose-700"
+          : "ai-prose";
+        content.innerHTML = marked.parse(text);
+
+        bodyWrap.appendChild(content);
+
+        if (!isError) {
+          const actions = document.createElement("div");
+          actions.className = "mt-2.5 pt-2 border-t border-slate-100 flex items-center gap-2";
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "text-[11px] text-slate-400 hover:text-[#0a2458] px-2 py-1 rounded-md hover:bg-slate-100 transition cursor-pointer";
+          copyBtn.textContent = "Salin";
+          copyBtn.addEventListener("click", () => {
+            navigator.clipboard.writeText(text);
+            copyBtn.textContent = "Tersalin ✓";
+            setTimeout(() => { copyBtn.textContent = "Salin"; }, 1500);
+          });
+          actions.appendChild(copyBtn);
+          bodyWrap.appendChild(actions);
+        }
+
+        row.appendChild(avatar);
+        row.appendChild(bodyWrap);
+
+        if (window.renderMathInElement) {
+          renderMathInElement(content, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      chatBox.appendChild(row);
+      chatScroll.scrollTop = chatScroll.scrollHeight;
+    }
+
+    function addTypingIndicator() {
+      showChatMode();
+      const row = document.createElement("div");
+      row.className = "flex items-start gap-3.5 msg-enter";
+      row.innerHTML = `
+        <div class="w-8 h-8 rounded-full bg-[#0a2458] text-white flex items-center justify-center text-base font-serif shrink-0 shadow-sm animate-pulse">
+          φ
+        </div>
+        <div class="bg-white border border-slate-200/80 rounded-2xl rounded-tl-sm px-4 py-3.5 flex items-center gap-1.5 shadow-2xs">
+          <span class="w-2 h-2 bg-[#18b5f5] rounded-full animate-bounce" style="animation-delay: 0ms"></span>
+          <span class="w-2 h-2 bg-[#e84868] rounded-full animate-bounce" style="animation-delay: 150ms"></span>
+          <span class="w-2 h-2 bg-[#f5b83d] rounded-full animate-bounce" style="animation-delay: 300ms"></span>
+        </div>
+      `;
+      chatBox.appendChild(row);
+      chatScroll.scrollTop = chatScroll.scrollHeight;
+      return row;
+    }
+
+    function sendQuick(text) {
+      userInput.value = text;
+      autoResizeInput();
+      if (!sidebar.classList.contains("-translate-x-full") && window.innerWidth < 768) {
+        toggleSidebar();
+      }
+      chatForm.dispatchEvent(new Event("submit"));
+    }
+
+    chatForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = userInput.value.trim();
+      if (!text) return;
+
+      addMessage(text, "user");
+      userInput.value = "";
+      autoResizeInput();
+      sendBtn.disabled = true;
+      history.push({ role: "user", content: text });
+
+      const typingEl = addTypingIndicator();
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: history })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Terjadi kesalahan");
+
+        typingEl.remove();
+        history.push({ role: "assistant", content: data.reply });
+        addMessage(data.reply, "bot");
+      } catch (err) {
+        typingEl.remove();
+        history.pop();
+        addMessage(`**Error:** ${err.message}`, "bot", true);
+      } finally {
+        sendBtn.disabled = !userInput.value.trim();
+        userInput.focus();
+      }
+    });
+
+    function enterApp() {
+      if (!introScreen || introScreen.dataset.entered === "true") return;
+      introScreen.dataset.entered = "true";
+      introScreen.classList.add("opacity-0", "scale-105", "pointer-events-none");
+      setTimeout(() => {
+        introScreen.classList.add("hidden");
+        userInput.focus();
+      }, 450);
+    }
+
+    function enterWithPrompt(event, promptText) {
+      if (event) event.stopPropagation();
+      enterApp();
+      if (promptText) {
+        setTimeout(() => {
+          sendQuick(promptText);
+        }, 350);
+      }
+    }
+
+    function showDashboard() {
+      introScreen.dataset.entered = "false";
+      introScreen.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        introScreen.classList.remove("opacity-0", "scale-105", "pointer-events-none");
+      });
+      if (!sidebar.classList.contains("-translate-x-full") && window.innerWidth < 768) {
+        toggleSidebar();
+      }
+    }
+
+    introScreen.addEventListener("click", enterApp);
+    introScreen.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        enterApp();
+      }
+    });
+
+    checkStatus();
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "math-story": {
+      "command": "python",
+      "args": ["mcp_server.py"],
+      "env": {
+        "RELAY_API_KEY": "sk-isi-api-key-kamu-di-sini",
+        "RELAY_BASE_URL": "https://api.relayrouter.app/v1",
+        "MODEL": "gemini-2.5-flash"
+      }
+    }
+  }
+}
